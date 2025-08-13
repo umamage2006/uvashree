@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #FFDCDC, #EBE5C2);
+        margin: 0;
+        height: 100vh; /* Full screen height */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .container {
+        text-align: center;
+    }
+    h1 {
+        font-size: 3em;
+        color: #ff4d94;
+        margin-top: 0;
+    }
+    .surprise-btn {
+        background: #ff4d94;
+        color: white;
+        padding: 12px 25px;
+        font-size: 1.2em;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 30px;
+        transition: background 0.3s;
+    }
+    .surprise-btn:hover {
+        background: #e60073;
+    }
+    #countdown {
+        font-size: 3em;
+        color: #ff4d94;
+        margin-top: 20px;
+        display: none;
+    }
+    .candle {
+        display: none;
+        margin-top: 30px;
+    }
+    .flame {
+        width: 20px;
+        height: 30px;
+        background: radial-gradient(circle, yellow 40%, orange 60%, red 80%);
+        border-radius: 50%;
+        margin: 0 auto;
+        animation: flicker 0.2s infinite;
+    }
+    .wick {
+        width: 4px;
+        height: 15px;
+        background: black;
+        margin: 0 auto;
+    }
+    .body {
+        width: 30px;
+        height: 80px;
+        background: #fff;
+        margin: 0 auto;
+        border-radius: 5px;
+    }
+    @keyframes flicker {
+        0%, 100% { transform: scaleY(1); }
+        50% { transform: scaleY(0.9); }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Happy Birthday, Uvashree! 🎉</h1>
+    <p>Dear Uva, wishing you a day full of love and joy 💖</p>
+
+    <button class="surprise-btn" id="startBtn">🎁 Surprise</button>
+
+    <div id="countdown"></div>
+
+    <div class="candle" id="candle">
+        <div class="flame" id="flame"></div>
+        <div class="wick"></div>
+        <div class="body"></div>
+        <h2>Make a Wish</h2>
+    </div>
+</div>
+
+<script>
+document.getElementById("startBtn").addEventListener("click", function() {
+    document.getElementById("startBtn").style.display = "none";
+    let count = 3;
+    let countdownEl = document.getElementById("countdown");
+    countdownEl.style.display = "block";
+    countdownEl.textContent = count;
+
+    let timer = setInterval(() => {
+        count--;
+        countdownEl.textContent = count;
+        if (count === 0) {
+            clearInterval(timer);
+            countdownEl.style.display = "none";
+            showCandle();
+        }
+    }, 1000);
+});
+
+function showCandle() {
+    document.getElementById("candle").style.display = "block";
+
+    setTimeout(() => {
+        document.getElementById("flame").style.display = "none";
+        setTimeout(() => {
+            window.location.href = "gallery.html";
+        }, 1500);
+    }, 3000);
+}
+</script>
+
+</body>
+</html>
